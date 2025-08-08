@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Celebs Only Group Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">
+      <img src="images/hanan.jpg" class="profile-pic" />
+      <div>
+        <h3>Celebs Only</h3>
+        <p class="online">Online</p>
+      </div>
+    </div>
+
+    <div class="button-area">
+      <button onclick="playVoice('hanan')">Hanan Shah</button>
+      <button onclick="playVoice('dabzee')">Dabzee</button>
+      <button onclick="playVoice('faheem')">Faheem Abdullah</button>
+      <button onclick="playVoice('shaji')">Pala Shaji</button>
+    </div>
+
+    <div class="chat-box" id="chat-box"></div>
+
+    <div class="input-area">
+      <input type="text" id="message-input" placeholder="Message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chat-box');
+
+    const voices = {
+      hanan: 'voices/hanan.mp3',
+      dabzee: 'voices/dabzee.mp3',
+      faheem: 'voices/faheem.mp3',
+      shaji: 'voices/shaji.mp3'
+    };
+
+    const imageMap = {
+      hanan: 'hanan.jpg',
+      dabzee: 'dabzee.jpg',
+      faheem: 'faheem.jpg',
+      shaji: 'shaji.jpg'
+    };
+
+    const names = {
+      hanan: 'Hanan Shah',
+      dabzee: 'Dabzee',
+      faheem: 'Faheem Abdullah',
+      shaji: 'Pala Shaji'
+    };
+
+    function sendMessage() {
+      const input = document.getElementById('message-input');
+      const text = input.value.trim();
+      if (text === '') return;
+
+      const userMsg = document.createElement('div');
+      userMsg.classList.add('message', 'user');
+      userMsg.innerHTML = `<div class="msg">${text}</div>`;
+      chatBox.appendChild(userMsg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      input.value = '';
+    }
+
+    function playVoice(person) {
+      const celebMsg = document.createElement('div');
+      celebMsg.classList.add('message', 'celeb');
+      celebMsg.innerHTML = `
+        <img src="images/${imageMap[person]}" class="chat-pic" />
+        <div class="voice">
+          <strong>${names[person]}:</strong><br />
+          <audio controls autoplay>
+            <source src="${voices[person]}" type="audio/mp3">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      `;
+      chatBox.appendChild(celebMsg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
